@@ -14,6 +14,8 @@ class OrchestratorClient:
         self._session = None
 
     def _request(self, method: str, path: str, data: Dict = None) -> Dict:
+        if not self.api_key.strip():
+            raise ValueError("api_key must be configured before making requests")
         url = f"{self.base_url}/api/v2{path}"
         headers = {
             "Authorization": f"Bearer {self.api_key}",
