@@ -43,8 +43,14 @@ def agent(name: str, version: str = "1.0.0", description: str = ""):
 
 def on_event(event_type: str):
     """Decorator for marking a method as an event handler."""
+    if not isinstance(event_type, str):
+        raise TypeError("event_type must be a string")
+    normalized_event_type = event_type.strip()
+    if not normalized_event_type:
+        raise ValueError("event_type must be a non-empty string")
+
     def decorator(func: Callable) -> Callable:
-        func.__event_handler__ = event_type
+        func.__event_handler__ = normalized_event_type
 
         @functools.wraps(func)
         async def wrapper(*args, **kwargs):
