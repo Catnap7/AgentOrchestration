@@ -29,8 +29,11 @@ class OrchestratorClient:
             return {"error": e.code, "message": e.reason}
 
     def register_agent(self, name: str, agent_type: str, config: Dict = None) -> Dict:
+        trimmed_name = name.strip()
+        if not trimmed_name:
+            raise ValueError("agent name must be a non-empty string")
         return self._request("POST", "/agents", {
-            "name": name,
+            "name": trimmed_name,
             "agent_type": agent_type,
             "config": config or {},
         })
