@@ -31,6 +31,15 @@ class TestMetricsCollector:
         duration = self.metrics.stop_timer("operation")
         assert duration > 0.005
 
+    def test_snapshot_exposes_active_timer_count(self):
+        self.metrics.start_timer("operation")
+        self.metrics.start_timer("background-job")
+        snapshot = self.metrics.snapshot()
+
+        assert snapshot["active_timers"] == 2
+        assert "operation" not in snapshot
+        assert "background-job" not in snapshot
+
 # 2019-07-16T09:29:21 update
 
 # 2019-09-09T13:35:42 update
