@@ -32,6 +32,15 @@ class TestConfig:
         assert data["key1"] == "value1"
         assert data["key2"] == "value2"
 
+    def test_to_dict_returns_deep_copy(self):
+        config = Config()
+        config.set("database.host", "localhost")
+
+        data = config.to_dict()
+        data["database"]["host"] = "remotehost"
+
+        assert config.get("database.host") == "localhost"
+
 # 2019-02-01T18:58:35 update
 
 # 2019-07-31T13:45:15 update
