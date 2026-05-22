@@ -8,6 +8,9 @@ from typing import Any, Callable, Dict, Optional
 def task(name: Optional[str] = None, retries: int = 0, timeout: int = 300):
     """Decorator for marking a method as an agent task handler."""
     def decorator(func: Callable) -> Callable:
+        if not asyncio.iscoroutinefunction(func):
+            raise TypeError("task handlers must be async functions")
+
         func.__task_config__ = {
             "name": name or func.__name__,
             "retries": retries,
